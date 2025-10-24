@@ -1,0 +1,11 @@
+const questions = [
+  { id: 0, column: "Age", question: "What is your Age?", type: "int" },
+  { id: 2, column: "BMI", question: "What is your BMI?", type: "float" },
+  {
+    id: 1,
+    column: "Sex",
+    question: "What is your Sex?",
+    type: "categorical",
+    options: ["Female", "Male"],
+  },
+];

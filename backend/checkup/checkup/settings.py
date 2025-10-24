@@ -51,7 +51,8 @@ INSTALLED_APPS = [
     
     #self
     "core",
-    "users"
+    "users",
+    "models"
 ]
 
 CORS_ALLOWED_ORIGINS = [

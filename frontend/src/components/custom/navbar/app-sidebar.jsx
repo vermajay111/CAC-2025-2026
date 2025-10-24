@@ -34,11 +34,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { LogIn, UserPlus, Accessibility, Globe, Send, CircleHelp, Database, Command, Settings, SquareActivity, User2, ChevronUp} from "lucide-react";
+import { LogIn, UserPlus, Accessibility, Globe, Send, CircleHelp, Database, Settings, SquareActivity, User2, ChevronUp, Newspaper, UserRoundPlusIcon, ShieldAlert, Users, BellRing} from "lucide-react";
 import { useSelector } from "react-redux";
 import { NavUser } from "./nav-user";
-
-
+import { Friends } from "../friends/friends";
+import { Notifcations } from "../notifications/notifications";
+import { Heart } from "lucide-react";
 const auth_buttons = {
   navHeader: [],
   navMain: [
@@ -47,38 +48,30 @@ const auth_buttons = {
       url: "#",
       items: [
         {
-          title: "Full Checkup",
-          url: "/login",
-          icon: LogIn,
+          title: "New Checkup",
+          url: "/questions",
+          icon: Newspaper,
         },
         {
-          title: "Chat With Doctor",
-          url: "/signup",
-          icon: UserPlus,
+          title: "Talk To Doctor",
+          Wrapper: Friends,
+          icon: UserRoundPlusIcon,
         },
       ],
     },
+
     {
-      title: "Your Data",
+      title: "Mangement",
       url: "#",
       items: [
         {
-          title: "Data info",
-          url: "#",
-          icon: Database,
-        },
-        {
-          title: "My reports",
-          url: "#",
-          icon: SquareActivity,
-        },
-        {
-          title: "Settings",
-          url: "#",
-          icon: Settings,
+          title: "Notifcations",
+          Wrapper: Notifcations,
+          icon: BellRing,
         },
       ],
     },
+
     {
       title: "Help",
       url: "#",
@@ -133,7 +126,7 @@ const guest = {
         },
         {
           title: "Signup",
-          url: "/signup",
+          url: "/signup", 
           icon: UserPlus,
         },
       ],
@@ -209,16 +202,15 @@ export function AppSidebar({ ...props }) {
             <SidebarMenuButton size="lg" asChild>
               <a href="/home">
                 <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
-                  <Command className="w-5 h-5" />
+                  <Heart className="w-5 h-5" />
                 </div>
                 <div className="grid flex-1 text-left text-base leading-tight">
-                  <span className="truncate font-medium">CheckUp</span>
-                  <span className="truncate text-sm">AI powered Doctor</span>
+                  <span className="truncate font-medium">Checkup</span>
+                  <span className="truncate text-sm">Health is Wealth</span>
                 </div>
               </a>
             </SidebarMenuButton>
           </SidebarMenuItem>
-          <SearchForm />
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
@@ -231,15 +223,26 @@ export function AppSidebar({ ...props }) {
               <SidebarMenu>
                 {item.items.map((item) => (
                   <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton asChild>
-                      <a
-                        href={item.url}
-                        className="flex items-center gap-2 text-base"
-                      >
-                        <item.icon className="w-4 h-4" />
-                        <span>{item.title}</span>
-                      </a>
-                    </SidebarMenuButton>
+                    {item.Wrapper ? (
+                      <item.Wrapper>
+                        <SidebarMenuButton asChild>
+                          <a className="flex items-center gap-2 text-base">
+                            <item.icon className="w-4 h-4" />
+                            <span>{item.title}</span>
+                          </a>
+                        </SidebarMenuButton>
+                      </item.Wrapper>
+                    ) : (
+                      <SidebarMenuButton asChild>
+                        <a
+                          href={item.url}
+                          className="flex items-center gap-2 text-base"
+                        >
+                          <item.icon className="w-4 h-4" />
+                          <span>{item.title}</span>
+                        </a>
+                      </SidebarMenuButton>
+                    )}
                   </SidebarMenuItem>
                 ))}
               </SidebarMenu>

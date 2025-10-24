@@ -3,6 +3,7 @@ import { store } from "./store";
 import { router } from "./routes";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter } from "react-router-dom";
+import { ThemeProvider } from "./components/ui/theme-provider"
 
 const client = new QueryClient({
   defaultOptions: {
@@ -14,12 +15,13 @@ const client = new QueryClient({
 
 function App() {
   return (
-    <Provider store={store}>
-      <QueryClientProvider client={client}>
-        <BrowserRouter>{router}
-        </BrowserRouter>
-      </QueryClientProvider>
-    </Provider>
+    <ThemeProvider defaultTheme="light" storageKey="vite-ui-theme">
+      <Provider store={store}>
+        <QueryClientProvider client={client}>
+          <BrowserRouter>{router}</BrowserRouter>
+        </QueryClientProvider>
+      </Provider>
+    </ThemeProvider>
   );
 }
 

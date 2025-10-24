@@ -11,6 +11,8 @@ from rest_framework_simplejwt.tokens import Token
 from . import doctor
 
 
+
+
 @api_view(['POST'])
 @authentication_classes([JWTAuthentication])
 @permission_classes([IsAuthenticated])
@@ -35,6 +37,6 @@ def ask_doctor_questions(request):
     image_bytes_list = [img.read() for img in images]
     images_res = doctor.Doctor.show_doctor_image(image_bytes_list)
     reponse = doctor.Doctor.talk_to_doctor(question)
-    
     return Response({"text": reponse, "image output": images_res})
+
 
